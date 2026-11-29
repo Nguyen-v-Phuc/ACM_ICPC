@@ -12,18 +12,23 @@ void solve()
     }
 
     stack<int> st;
-    vector<int> Lmax(n), Rmax(n);
+    vector<int> L(n), R(n);
     for(int i = 0; i < n; i++) {
         while(!st.empty() && v[i] <= v[st.top()]) {
             st.pop();
         }
         if(st.empty()) {
-            Lmax[i] = 1;
+            L[i] = 1;
         }
         else {
-            Lmax[i] = st.top() + 2;
+            L[i] = st.top() + 2;
         }
         st.push(i);
+    }
+
+    cerr << "\nLeft: ";
+    for(int i = 0; i < n; i++) {
+        cerr << L[i] << " ";
     }
 
     st = stack<int>(); 
@@ -33,17 +38,22 @@ void solve()
             st.pop();
         }
         if(st.empty()) {
-            Rmax[i] = n;
+            R[i] = n;
         }
         else {
-            Rmax[i] = st.top();
+            R[i] = st.top();
         }
         st.push(i);
     }
 
+    cerr << "\nRight: ";
+    for(int i = 0; i < n; i++) {
+        cerr << R[i] << " ";
+    }
+
     ll res = 0;
     for(int i = 0; i < n; i++) {
-        ll area = 1LL * v[i] * (Rmax[i] - Lmax[i] + 1);
+        ll area = 1LL * v[i] * (R[i] - L[i] + 1);
         if(res < area) {
             res = area;
         }
