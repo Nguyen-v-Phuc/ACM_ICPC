@@ -16,19 +16,20 @@ void solve()
     deque<int> Qmax, Qmin;
 
     for(int r = 0; r < n; r++) {
-        while(!Qmax.empty() && v[r] >= v[Qmax.back()]) {
-            Qmax.pop_back();
+        while(!Qmax.empty() && v[r] >= v[Qmax.back()]) { // loại bỏ cho lớn nhất
+            Qmax.pop_back(); // logic tương tự max sliding window
         }
         Qmax.push_back(r);
-C
-        while(!Qmin.empty() && v[r] <= v[Qmin.back()]) {
-            Qmin.pop_back();
+
+        while(!Qmin.empty() && v[r] <= v[Qmin.back()]) { // loại bỏ sao cho nhỏ nhất
+            Qmin.pop_back(); // logic tương tự min sliding window
         }
         Qmin.push_back(r);
 
-        while(v[Qmax.front()] - v[Qmin.front()] > k) {
+        while(v[Qmax.front()] - v[Qmin.front()] > k) { // cập nhật khoảng [l, r] sao cho thỏa mãn đk
             l++;
 
+            // nhớ phải bỏ phần tử không ở trong [l, r] nữa vì đã cho l++;
             if(Qmax.front() < l) {
                 Qmax.pop_front();
             }
