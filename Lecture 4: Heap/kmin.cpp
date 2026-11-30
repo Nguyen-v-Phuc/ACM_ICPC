@@ -8,6 +8,7 @@ void solve()
     cin >> m >> n >> k;
     vector<int> A(m), B(n);
     priority_queue<tuple<ll, int, int>, vector<tuple<ll, int, int>>, greater<>> heap; // min heap
+    // tulpe dùng y hệt pair nhưng cho 3 giá trị
 
     for(int i = 0; i < m; i++) {
         cin >> A[i];
@@ -23,12 +24,12 @@ void solve()
     }
 
     for(int step = 1; step <= k; step++) {
-        auto [sum, i, j] = heap.top();
+        auto [sum, i, j] = heap.top(); // bind nó lại cho dễ nhìn, dùng tương tự pair
         heap.pop();
 
         cout << sum << "\n";
 
-        if(i + 1 < m) {
+        if(i + 1 < min(n, m)) { // n hoặc m đều được nhưng mình thích min(n, m) :)
             heap.push({A[i+1] + B[j], i + 1, j});
         }
     }
