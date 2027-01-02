@@ -11,10 +11,10 @@ const int mod = 1e9 + 7;
 inline ll GCD(ll a, ll b) {while (b != 0) {ll c = a % b; a = b; b = c;} return a;};
 inline ll LCM(ll a, ll b) {return (a / GCD(a,b)) * b;};
 
-//#if defined(__GNUC__) && !defined(__clang__)
+#if defined(__GNUC__) && !defined(__clang__)
 //#pragma GCC optimize("O3,unroll-loops")
 #pragma GCC target("popcnt")
-//#endif
+#endif
 
 void solve()
 {
