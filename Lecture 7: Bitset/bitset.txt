@@ -1,0 +1,39 @@
+LÝ THUYẾT BITSET:
+
+-Bitset là kiểu dữ liệu (datatype)
+-Bitset vẫn dùng 0-based indexing
+-Bitset đọc, tính toán bit từ phải sang trái
+
+Khai báo:
+bitset <Số lượng bit> tên;
+Ví dụ: bitset<100000> myBit;
+// myBit = 000000000000 ... 00000000
+
+Cách tính dung lượng bộ nhớ:
+1 byte = 8 bit
+100000 bit <=> 12500 byte (số bit / 8)
+-> myBit có 12500 byte
+
+-Hàm trong bitset:
++) .operator [ vị trí ]: lấy giá trị của bit khi có vị trí
+Ví dụ:
+int main()
+{
+  myBit[100] = 1;
+  myBit[1000] = 0;
+  // Chỉ gán 0 hoặc 1
+  // hoặc:
+  myBit[i] = 1
+}
+
++) .reset() : Làm cho tất cả các bit về 0
++) flip( vị trí ) : Đảo 0 thành 1 và ngược lại
++) .count() : Trả về số lượng bit 1
+
++) Phép AND ( & ) : Khi có 2 bitset A và B có cùng số lượng bit là v, xét từng vị trí i, gọi C là A & B.
+Nếu 1 trong 2 bit tại A[i] hoặc B[i] = 0, thì C[i] = 0. Ngược lại thì bằng 1
++) Phép OR ( | ) : Khi có 2 bitset A và B có cùng số lượng bit là v, xét từng vị trí i, gọi C là A | B;
+Nếu 1 trong 2 bit tại A[i] hoặc B[i] = 1, thì C[i] = 1. Ngược lại thì bằng 0;
++) Phép XOR ( ^ ) : Nếu 2 bit A[i] và B[i] khác nhau, thì kết quả C[i] = 1, ngược lại C[i] = 0;
+
+-Độ phức tạp: O(V / 64) với V là số lượng bit, 64 là vì máy đang chạy hệ điều hành 64-bit ( Máy 32-bit thì : O(V / 32) )
